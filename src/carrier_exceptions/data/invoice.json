@@ -1,0 +1,5 @@
+{"mark": "MODEL", "invoice": "INV-MODEL-7781", "currency": "USD", "lines": [
+  {"code": "freight", "kg": "450", "rate": "3.10", "amount": "1395.00"},
+  {"code": "fuel", "kg": "450", "rate": "0.95", "amount": "427.50"},
+  {"code": "screening", "amount": "45.00"}
+]}

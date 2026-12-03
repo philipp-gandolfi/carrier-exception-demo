@@ -1,0 +1,39 @@
+# How Kinward Freight handles carrier exceptions on air exports (MODEL).
+# Every exception type names one channel, an owner with a deputy, the documents that must be
+# on file before the case closes, the next step and the time to respond.
+
+[default]
+title = "Unclassified carrier message"
+channel = "operations desk inbox"
+owner = "air export desk lead"
+deputy = "air export coordinator"
+required = ["classification by the desk"]
+next_step = "classify the message and route it by this playbook"
+respond_within_hours = 2
+
+[flight_change]
+title = "Flight delay or rebooking"
+channel = "carrier status feed; customer notice by e-mail once confirmed"
+owner = "air export coordinator"
+deputy = "air export desk lead"
+required = ["rebooking confirmation from the carrier", "updated ETA in the shipment record"]
+next_step = "get the rebooking confirmation, update the ETA, then send the customer the new flight"
+respond_within_hours = 4
+
+[weight_correction]
+title = "Chargeable weight corrected at acceptance"
+channel = "carrier acceptance message; customer confirmation by e-mail"
+owner = "air export coordinator"
+deputy = "pricing analyst"
+required = ["re-weigh certificate from the carrier", "customer acknowledgement of the new weight"]
+next_step = "file the re-weigh certificate, re-rate the shipment and get the customer's acknowledgement before invoicing"
+respond_within_hours = 8
+
+[invoice_mismatch]
+title = "Carrier invoice contradicts the booking"
+channel = "carrier billing portal, as a dispute; never by phone"
+owner = "cost controller"
+deputy = "accounts payable lead"
+required = ["rate agreement reference", "re-weigh certificate from the carrier", "carrier invoice copy"]
+next_step = "dispute the contradicting lines in the billing portal and pay only the undisputed lines"
+respond_within_hours = 48

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "carrier-exception-demo"
+version = "0.1.0"
+description = "Three air-freight exceptions, each with its channel, owner, missing document and next step. Model data, standard library only."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+authors = [{name = "Philipp Gandolfi", email = "philipp.gandolfi@gmail.com"}]
+dependencies = []
+
+[project.scripts]
+carrier-exceptions = "carrier_exceptions.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+carrier_exceptions = ["data/*"]
