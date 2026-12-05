@@ -8,6 +8,10 @@ Status: `alpha` · Apache 2.0 · Python 3.11 or later · standard library only
 
 ## Try it in five minutes
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/philipp-gandolfi/carrier-exception-demo?quickstart=1)
+
+**No install:** open a codespace, wait until the terminal is ready (about two minutes), then run `carrier-exceptions`. A codespace runs on the free monthly hours of your own GitHub account.
+
 ```sh
 git clone https://github.com/philipp-gandolfi/carrier-exception-demo
 cd carrier-exception-demo
